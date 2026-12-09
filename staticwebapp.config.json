@@ -1,8 +1,30 @@
 {
+  "auth": {
+    "identityProviders": {
+      "azureActiveDirectory": {
+        "registration": {
+          "openIdIssuer": "https://login.microsoftonline.com/e4de1153-8a6e-424d-826f-498ebfe6b5d6/v2.0",
+          "clientIdSettingName": "AZURE_CLIENT_ID",
+          "clientSecretSettingName": "AZURE_CLIENT_SECRET"
+        }
+      }
+    }
+  },
   "routes": [
-    { "route": "/.auth/login/github", "statusCode": 404 },
-    { "route": "/.auth/login/twitter", "statusCode": 404 },
-    { "route": "/*", "allowedRoles": ["authenticated"] }
+    {
+      "route": "/.auth/login/github",
+      "statusCode": 404
+    },
+    {
+      "route": "/.auth/login/twitter",
+      "statusCode": 404
+    },
+    {
+      "route": "/*",
+      "allowedRoles": [
+        "authenticated"
+      ]
+    }
   ],
   "responseOverrides": {
     "401": {
@@ -12,7 +34,12 @@
   },
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/images/*", "/assets/*", "*.{css,js,png,jpg,jpeg,gif,svg,ico}"]
+    "exclude": [
+      "/api/*",
+      "/images/*",
+      "/assets/*",
+      "*.{css,js,png,jpg,jpeg,gif,svg,ico,webp}"
+    ]
   },
   "globalHeaders": {
     "X-Frame-Options": "SAMEORIGIN",
